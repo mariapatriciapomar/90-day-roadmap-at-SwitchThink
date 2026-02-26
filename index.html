@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>90-Day Strategic Proposal — Product Manager / Solutions Architect | SwitchThink</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Manrope:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #080d14;
+  --deep: #0c1322;
+  --slate: #2d3748;
+  --muted: #64748b;
+  --silver: #94a3b8;
+  --fog: #cbd5e1;
+  --cloud: #e2e8f0;
+  --snow: #f1f5f9;
+  --white: #ffffff;
+  --sw-navy: #0f172a;
+  --sw-primary: #0891b2;
+  --sw-primary-dark: #0e7490;
+  --sw-emerald: #059669;
+  --sw-emerald-light: rgba(5,150,105,0.12);
+  --accent-gold: #f59e0b;
+  --accent-rose: #e11d48;
+  --accent-violet: #7c3aed;
+  --phase1: #0891b2;
+  --phase2: #059669;
+  --phase3: #f59e0b;
+  --glow1: rgba(8,145,178,0.10);
+  --glow2: rgba(5,150,105,0.10);
+  --glow3: rgba(245,158,11,0.10);
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body: 'Manrope', -apple-system, sans-serif;
+  --font-mono: 'Fira Code', monospace;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+body {
+  font-family: var(--font-body);
+  color: var(--slate);
+  background: var(--white);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ────── UTILITY ────── */
+.container { max-width: 1120px; margin: 0 auto; padding: 0 2rem; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0,0,0,0); }
+
+/* ────── HERO ────── */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  background: var(--sw-navy);
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 75% 35%, rgba(8,145,178,0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 50% at 15% 75%, rgba(5,150,105,0.08) 0%, transparent 60%),
+    radial-gradient(ellipse 35% 35% at 85% 85%, rgba(245,158,11,0.06) 0%, transparent 50%);
+}
+
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.015) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.015) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse 70% 70% at 50% 50%, black 30%, transparent 80%);
+}
+
+/* Circuit-board accent lines */
+.hero-circuits {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0.04;
+}
+.hero-circuits::before {
+  content: '';
+  position: absolute;
+  top: 20%;
+  right: -5%;
+  width: 400px;
+  height: 400px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+}
+.hero-circuits::after {
+  content: '';
+  position: absolute;
+  bottom: 10%;
+  left: -8%;
+  width: 300px;
+  height: 300px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 4rem 0;
+}
+
+.hero-eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sw-primary);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.3s;
+}
+
+.hero-eyebrow span {
+  display: inline-block;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid rgba(8,145,178,0.35);
+  border-radius: 4px;
+  background: rgba(8,145,178,0.06);
+}
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.2rem, 4.8vw, 3.8rem);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--white);
+  max-width: 720px;
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.5s;
+}
+
+.hero h1 em {
+  font-style: italic;
+  color: var(--accent-gold);
+}
+
+.hero-subtitle {
+  font-size: 1.1rem;
+  color: var(--silver);
+  max-width: 580px;
+  line-height: 1.75;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.7s;
+}
+
+.hero-meta {
+  display: flex;
+  gap: 2.5rem;
+  flex-wrap: wrap;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 0.9s;
+}
+
+.hero-meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.hero-meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.hero-meta-value {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--fog);
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0;
+  animation: fadeUp 0.8s ease forwards 1.2s;
+}
+
+.scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ────── NARRATIVE INTRO ────── */
+.narrative {
+  padding: 6rem 0;
+  background: var(--snow);
+  border-bottom: 1px solid var(--cloud);
+}
+
+.narrative-inner {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.narrative-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sw-primary);
+  margin-bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.narrative-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--sw-primary);
+}
+
+.narrative h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--ink);
+  line-height: 1.3;
+  margin-bottom: 1.5rem;
+}
+
+.narrative p {
+  font-size: 1.02rem;
+  color: var(--slate);
+  margin-bottom: 1.25rem;
+}
+
+.narrative p strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.rfp-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  background: var(--white);
+  border: 1px solid var(--cloud);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.rfp-badge svg {
+  width: 14px;
+  height: 14px;
+  color: var(--sw-primary);
+}
+
+/* ────── VALUE PROPOSITION ────── */
+.value-section {
+  padding: 5rem 0;
+  background: var(--white);
+}
+
+.value-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+@media (max-width: 900px) { .value-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 550px) { .value-grid { grid-template-columns: 1fr; } }
+
+.value-card {
+  padding: 1.75rem 1.5rem;
+  border-radius: 10px;
+  border: 1px solid var(--cloud);
+  background: var(--snow);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.value-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+}
+
+.value-card-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+
+.value-card-icon.cloud { background: rgba(8,145,178,0.12); color: var(--sw-primary); }
+.value-card-icon.bank { background: rgba(5,150,105,0.12); color: var(--sw-emerald); }
+.value-card-icon.product { background: rgba(245,158,11,0.12); color: var(--accent-gold); }
+.value-card-icon.bridge { background: rgba(124,58,237,0.12); color: var(--accent-violet); }
+
+.value-card h4 {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.4rem;
+}
+
+.value-card p {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--sw-primary);
+  margin-bottom: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.section-label::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--sw-primary);
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.8vw, 2rem);
+  color: var(--ink);
+  line-height: 1.3;
+  max-width: 600px;
+}
+
+/* ────── TIMELINE SECTION ────── */
+.timeline-section {
+  padding: 5rem 0;
+}
+
+.timeline-section:nth-child(even) {
+  background: var(--snow);
+}
+
+.phase-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.phase-number {
+  flex-shrink: 0;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--white);
+}
+
+.phase-1 .phase-number { background: var(--phase1); }
+.phase-2 .phase-number { background: var(--phase2); }
+.phase-3 .phase-number { background: var(--phase3); }
+
+.phase-title-group { flex: 1; }
+
+.phase-period {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+}
+
+.phase-1 .phase-period { color: var(--phase1); }
+.phase-2 .phase-period { color: var(--phase2); }
+.phase-3 .phase-period { color: var(--phase3); }
+
+.phase-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--ink);
+  line-height: 1.25;
+}
+
+.phase-subtitle {
+  font-size: 0.98rem;
+  color: var(--muted);
+  margin-top: 0.5rem;
+  max-width: 620px;
+}
+
+.phase-theme {
+  margin-bottom: 2.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  color: var(--slate);
+}
+
+.phase-1 .phase-theme { background: var(--glow1); border-left: 3px solid var(--phase1); }
+.phase-2 .phase-theme { background: var(--glow2); border-left: 3px solid var(--phase2); }
+.phase-3 .phase-theme { background: var(--glow3); border-left: 3px solid var(--phase3); }
+
+/* ────── GOAL CARDS ────── */
+.goals-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+@media (max-width: 900px) { .goals-grid { grid-template-columns: 1fr; } }
+
+.goal-column { display: flex; flex-direction: column; gap: 0; }
+
+.goal-col-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1rem;
+  border-radius: 8px 8px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--white);
+}
+
+.goal-col-header.performance { background: var(--accent-rose); }
+.goal-col-header.learning { background: var(--sw-primary); }
+.goal-col-header.interpersonal { background: var(--sw-emerald); }
+
+.goal-col-header svg { width: 16px; height: 16px; }
+
+.goal-card {
+  padding: 1rem 1.15rem;
+  background: var(--white);
+  border: 1px solid var(--cloud);
+  border-top: none;
+  transition: box-shadow 0.2s;
+}
+
+.goal-card:last-child { border-radius: 0 0 8px 8px; }
+
+.goal-card:hover {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+}
+
+.goal-card h4 {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.35rem;
+  line-height: 1.4;
+}
+
+.goal-card p {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.goal-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  margin-right: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--white);
+  vertical-align: middle;
+  position: relative;
+  top: -1px;
+}
+
+.goal-icon.perf { background: var(--accent-rose); }
+.goal-icon.learn { background: var(--sw-primary); }
+.goal-icon.inter { background: var(--sw-emerald); }
+
+/* ────── KPI BAR ────── */
+.kpi-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: var(--deep);
+  border-radius: 10px;
+}
+
+.kpi-item {
+  text-align: center;
+  padding: 0.75rem 0.5rem;
+}
+
+.kpi-value {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  line-height: 1;
+  margin-bottom: 0.35rem;
+}
+
+.phase-1 .kpi-value { color: var(--phase1); }
+.phase-2 .kpi-value { color: var(--phase2); }
+.phase-3 .kpi-value { color: var(--phase3); }
+
+.kpi-label {
+  font-size: 0.73rem;
+  color: var(--silver);
+  line-height: 1.4;
+}
+
+/* ────── PROGRESS VISUAL ────── */
+.progress-strip {
+  display: flex;
+  gap: 0;
+  margin: 5rem 0 0;
+  height: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.progress-strip div { height: 100%; }
+.progress-strip .p1 { flex: 1; background: var(--phase1); }
+.progress-strip .p2 { flex: 1; background: var(--phase2); }
+.progress-strip .p3 { flex: 1; background: var(--phase3); }
+
+/* ────── CTA SECTION ────── */
+.cta-section {
+  padding: 6rem 0;
+  background: var(--sw-navy);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 60% 60% at 50% 50%, rgba(8,145,178,0.08) 0%, transparent 70%);
+}
+
+.cta-content { position: relative; z-index: 1; }
+
+.cta-section h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+  color: var(--white);
+  margin-bottom: 1.25rem;
+  line-height: 1.25;
+}
+
+.cta-section h2 em {
+  font-style: italic;
+  color: var(--accent-gold);
+}
+
+.cta-section p {
+  font-size: 1.02rem;
+  color: var(--silver);
+  max-width: 580px;
+  margin: 0 auto 2.5rem;
+  line-height: 1.7;
+}
+
+.cta-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 2rem;
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: all 0.25s;
+  cursor: pointer;
+  border: none;
+}
+
+.btn-primary {
+  background: var(--sw-primary);
+  color: var(--white);
+}
+.btn-primary:hover { background: var(--sw-primary-dark); transform: translateY(-1px); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--fog);
+  border: 1px solid rgba(255,255,255,0.2);
+}
+.btn-outline:hover { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.04); }
+
+.btn-linkedin {
+  background: #0a66c2;
+  color: var(--white);
+}
+.btn-linkedin:hover { background: #084d94; transform: translateY(-1px); }
+
+/* ────── FOOTER ────── */
+.footer {
+  padding: 2rem 0;
+  background: var(--ink);
+  text-align: center;
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-family: var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+/* ────── CONTACT MODAL ────── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(10,15,26,0.75);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.modal-overlay.active { display: flex; }
+
+.modal {
+  background: var(--white);
+  border-radius: 12px;
+  width: 100%;
+  max-width: 520px;
+  padding: 2.5rem;
+  position: relative;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.25);
+  animation: fadeUp 0.4s ease;
+}
+
+.modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: var(--snow);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-size: 1.2rem;
+  transition: background 0.2s;
+}
+.modal-close:hover { background: var(--cloud); }
+
+.modal h3 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.modal .modal-sub {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 1.75rem;
+  line-height: 1.5;
+}
+
+.form-group { margin-bottom: 1.15rem; }
+
+.form-group label {
+  display: block;
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--slate);
+  margin-bottom: 0.35rem;
+  letter-spacing: 0.02em;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--cloud);
+  border-radius: 6px;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  color: var(--ink);
+  background: var(--snow);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: var(--sw-primary);
+  box-shadow: 0 0 0 3px rgba(8,145,178,0.12);
+  background: var(--white);
+}
+
+.form-group textarea { resize: vertical; min-height: 100px; }
+
+.form-submit {
+  width: 100%;
+  padding: 0.8rem;
+  border: none;
+  border-radius: 6px;
+  background: var(--sw-primary);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  margin-top: 0.5rem;
+}
+.form-submit:hover { background: var(--sw-primary-dark); transform: translateY(-1px); }
+
+.form-success {
+  display: none;
+  text-align: center;
+  padding: 2rem 0;
+}
+.form-success.active { display: block; }
+.form-success .check-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(5,150,105,0.1);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  color: var(--sw-emerald);
+}
+.form-success h4 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+.form-success p {
+  font-size: 0.88rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ────── ANIMATIONS ────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 1; }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ────── WATERMARK ────── */
+.watermark {
+  position: fixed;
+  bottom: 1rem;
+  right: 1rem;
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  color: rgba(0,0,0,0.07);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* ────── RESPONSIVE ────── */
+@media (max-width: 600px) {
+  .container { padding: 0 1.25rem; }
+  .hero-content { padding: 6rem 0 4rem; }
+  .hero-meta { gap: 1.5rem; }
+  .phase-header { flex-direction: column; gap: 1rem; }
+  .kpi-bar { grid-template-columns: 1fr 1fr; }
+  .timeline-section { padding: 3.5rem 0; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="watermark">Strategic Proposal · Confidential</div>
+
+<!-- ══════════ HERO ══════════ -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-circuits"></div>
+  <div class="container hero-content">
+    <div class="hero-eyebrow"><span>☁️ Strategic Response to Opportunity</span></div>
+    <h1>A 90-Day Roadmap to Accelerate Cloud Transformation in Digital Banking at <em>SwitchThink</em></h1>
+    <p class="hero-subtitle">
+      This proposal outlines a structured, results-driven plan to lead product strategy for enterprise cloud solutions and managed services—bridging the gap between core banking systems and the cloud, starting from day&nbsp;one.
+    </p>
+    <div class="hero-meta">
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Role</span>
+        <span class="hero-meta-value">Product Manager / Solutions Architect</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Organization</span>
+        <span class="hero-meta-value">SwitchThink · Digital Banking / Fintech</span>
+      </div>
+      <div class="hero-meta-item">
+        <span class="hero-meta-label">Framework</span>
+        <span class="hero-meta-value">30 · 60 · 90 Day Plan</span>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll-cue">
+    <span>Explore the plan</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- ══════════ NARRATIVE ══════════ -->
+<section class="narrative">
+  <div class="container narrative-inner">
+    <div class="narrative-label">The Approach</div>
+    <h2>What if your next Product Leader arrived with a flight plan—not just a boarding pass?</h2>
+    <p>
+      Migrating core banking systems to the cloud is not a technology project—it's a <strong>trust transformation</strong>. Financial institutions are entrusting their most critical infrastructure to a partner who must navigate regulatory complexity, legacy entanglement, and the relentless pace of fintech innovation—all while keeping the lights on for millions of account holders.
+    </p>
+    <p>
+      This 90-day strategic proposal is built the way successful cloud migrations are run: with a <strong>clear assessment phase, a deliberate architecture phase, and a measurable execution phase</strong>. Across three dimensions—<strong>performance, learning, and relationships</strong>—this plan maps the critical first 90 days of leading SwitchThink's hosted product strategy, ensuring every sprint delivers client value and every conversation moves the roadmap forward.
+    </p>
+    <p>
+      With <strong>13+ years of enterprise technology experience</strong> spanning financial services (Bank of Montreal), global cloud infrastructure (Dell Technologies), and current <strong>AWS Solutions Architect</strong> and <strong>ISC2 Cybersecurity</strong> certifications, I bring the rare combination of hands-on technical depth and strategic product thinking that this role demands—knowing how to speak both the language of compliance officers and the language of Kubernetes clusters.
+    </p>
+    <div class="rfp-badge">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+      FORMAT INSPIRED BY RFP RESPONSE METHODOLOGY — SCOPE · DELIVERABLES · MILESTONES · OUTCOMES
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ VALUE PROPOSITION ══════════ -->
+<section class="value-section">
+  <div class="container">
+    <div class="section-label reveal">Why This Candidate</div>
+    <h3 class="section-heading reveal">Four capabilities that align directly with SwitchThink's mission</h3>
+    <div class="value-grid reveal">
+      <div class="value-card">
+        <div class="value-card-icon cloud">☁️</div>
+        <h4>Enterprise Cloud Fluency</h4>
+        <p>AWS Solutions Architect certified with hands-on experience across AWS, Azure, and hybrid environments. Deep understanding of storage, VMs, pricing models, and data center migration patterns.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card-icon bank">🏦</div>
+        <h4>Financial Services DNA</h4>
+        <p>Direct experience at Bank of Montreal navigating regulatory compliance, data security standards, and the operational rigor required for banking-grade infrastructure.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card-icon product">🗺️</div>
+        <h4>Product Roadmap Leadership</h4>
+        <p>Proven ability to translate customer needs into user stories, manage product backlogs, and lead cross-functional agile teams from discovery to delivery.</p>
+      </div>
+      <div class="value-card">
+        <div class="value-card-icon bridge">🔗</div>
+        <h4>Technical-Business Bridge</h4>
+        <p>13+ years translating between engineering teams and executive stakeholders—unpacking client needs, conducting tech stack assessments, and articulating value propositions that win deals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PHASE 1 ══════════ -->
+<section class="timeline-section phase-1">
+  <div class="container">
+    <div class="phase-header reveal">
+      <div class="phase-number">01</div>
+      <div class="phase-title-group">
+        <div class="phase-period">Days 1–30</div>
+        <h3 class="phase-title">Discover, Assess &amp; Map the Landscape</h3>
+        <p class="phase-subtitle">Immerse in SwitchThink's ecosystem, understand the client portfolio, audit the product architecture, and earn early credibility through deep listening—not assumption.</p>
+      </div>
+    </div>
+
+    <div class="phase-theme reveal">
+      <strong>The Strategic Story:</strong> The first 30 days are about building a foundation of trust by demonstrating rapid domain assimilation across SwitchThink's hosted solutions, the core banking technology stack, and the unique needs of credit union and bank clients who are navigating the on-prem to cloud journey.
+    </div>
+
+    <div class="goals-grid reveal">
+      <!-- Performance Goals -->
+      <div class="goal-column">
+        <div class="goal-col-header performance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          PERFORMANCE GOALS
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon perf">1</span>Complete Product Portfolio &amp; Architecture Audit</h4>
+          <p>Map SwitchThink's full hosted product catalog—core banking platforms, managed services, cloud environments—against active client deployments, identifying capability gaps and technical debt that impact the roadmap.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon perf">2</span>Baseline Client Adoption &amp; Performance Metrics</h4>
+          <p>Compile a data-driven snapshot of current client adoption rates, hosting utilization, SLA performance, and churn indicators to establish the starting line for all product strategy decisions.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon perf">3</span>Conduct Competitive &amp; Market Gap Analysis</h4>
+          <p>Research top competitors in digital banking hosting (Jack Henry, Fiserv, FIS) to identify where SwitchThink's products exceed, match, or trail marketplace alternatives—informing the first roadmap priorities.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon perf">4</span>Assess Cloud Environment &amp; Tech Stack</h4>
+          <p>Perform a hands-on technical assessment of SwitchThink's current cloud infrastructure—AWS/Azure/GCP configurations, storage architecture, VM allocation, and data center dependencies—to identify optimization and scaling opportunities.</p>
+        </div>
+      </div>
+
+      <!-- Learning Goals -->
+      <div class="goal-column">
+        <div class="goal-col-header learning">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          LEARNING GOALS
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon learn">1</span>Deep-Dive on Core Banking Platform Architecture</h4>
+          <p>Develop fluency in SwitchThink's hosted core banking stack—understanding data flows, integration points, API layers, and the specific challenges of hosting legacy banking applications in cloud environments.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon learn">2</span>Master Financial Regulatory &amp; Compliance Landscape</h4>
+          <p>Study NCUA, FFIEC, SOC 2, and relevant data security standards that govern SwitchThink's hosted environments, ensuring every product decision is compliance-first by design.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon learn">3</span>Learn SwitchThink's Agile Operating Rhythm</h4>
+          <p>Understand sprint cadences, backlog management tools, stakeholder review processes, and how product, engineering, and information security teams collaborate in the current SDLC workflow.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon learn">4</span>Map Cloud Pricing &amp; Hosting Economics</h4>
+          <p>Analyze current hosting cost structures, pricing models, and margin profiles across client tiers to build financial fluency that supports value-based conversations with prospects and leadership alike.</p>
+        </div>
+      </div>
+
+      <!-- Interpersonal Goals -->
+      <div class="goal-column">
+        <div class="goal-col-header interpersonal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          INTERPERSONAL GOALS
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon inter">1</span>1:1 Meetings with Every Key Stakeholder</h4>
+          <p>Schedule and complete individual conversations with engineering leads, sales team members, information security, and design—understanding their priorities, pain points, and what "great product leadership" looks like to them.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon inter">2</span>Establish Client-Facing Relationships</h4>
+          <p>Shadow at least 3 client calls or onboarding sessions to hear the Voice of the Customer firsthand, understand migration anxieties, and start building direct relationships with key accounts.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon inter">3</span>Connect with Network &amp; Sales Teams</h4>
+          <p>Build working relationships with the network engineering and sales teams who are on the front lines—learning how they assess client environments, scope migrations, and communicate value propositions.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-bar reveal">
+      <div class="kpi-item">
+        <div class="kpi-value">15+</div>
+        <div class="kpi-label">1:1 discovery meetings completed</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">100%</div>
+        <div class="kpi-label">product portfolio mapped to client needs</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">1</div>
+        <div class="kpi-label">competitive gap analysis delivered</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">3+</div>
+        <div class="kpi-label">client VoC sessions attended</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PHASE 2 ══════════ -->
+<section class="timeline-section phase-2">
+  <div class="container">
+    <div class="phase-header reveal">
+      <div class="phase-number">02</div>
+      <div class="phase-title-group">
+        <div class="phase-period">Days 31–60</div>
+        <h3 class="phase-title">Architect, Strategize &amp; Activate</h3>
+        <p class="phase-subtitle">Convert discovery into strategy. Begin shaping the product roadmap, activating cloud migration frameworks, and deepening client trust.</p>
+      </div>
+    </div>
+
+    <div class="phase-theme reveal">
+      <strong>The Strategic Story:</strong> With the landscape mapped, Phase 2 shifts from observation to orchestration. This is where the Product Manager / Solutions Architect begins to shape SwitchThink's competitive positioning—developing client-specific migration roadmaps, defining the product backlog with clear user stories and acceptance criteria, and building the technical forecasting models that help clients visualize their cloud future. The goal: make every client feel that SwitchThink isn't just a hosting provider—it's their strategic technology partner.
+    </div>
+
+    <div class="goals-grid reveal">
+      <!-- Performance Goals -->
+      <div class="goal-column">
+        <div class="goal-col-header performance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          PERFORMANCE GOALS
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon perf">1</span>Draft the First Product Roadmap</h4>
+          <p>Synthesize discovery phase insights into a prioritized product roadmap aligned with business objectives—including new features, managed service enhancements, and cloud migration tooling that close competitive gaps.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon perf">2</span>Build Client Migration Assessment Framework</h4>
+          <p>Create a repeatable, structured methodology for assessing client on-prem environments—evaluating tech stacks, data dependencies, scaling requirements, and regulatory constraints to produce clear migration plans.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon perf">3</span>Develop Cloud Pricing &amp; Forecasting Models</h4>
+          <p>Build dynamic financial models that help clients and prospects understand TCO comparisons between on-prem and cloud hosting, with scenario-based forecasting that demonstrates SwitchThink's value proposition at scale.</p>
+        </div>
+      </div>
+
+      <!-- Learning Goals -->
+      <div class="goal-column">
+        <div class="goal-col-header learning">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          LEARNING GOALS
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon learn">1</span>Track Fintech Industry &amp; Cloud Trends</h4>
+          <p>Monitor evolving digital banking adoption patterns—BaaS platforms, API-first architectures, AI-driven compliance tools—to anticipate where SwitchThink's roadmap needs to go next and stay ahead of market shifts.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon learn">2</span>Develop Multi-Cloud Architecture Expertise</h4>
+          <p>Build hands-on fluency in hybrid and multi-cloud deployment patterns specific to banking workloads, enabling informed technical guidance on complex client migration decisions across AWS, Azure, and GCP.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon learn">3</span>Study Client Success &amp; Churn Patterns</h4>
+          <p>Analyze historical client data to identify what drives successful adoption versus disengagement—building a playbook of leading indicators that informs proactive retention and expansion strategies.</p>
+        </div>
+      </div>
+
+      <!-- Interpersonal Goals -->
+      <div class="goal-column">
+        <div class="goal-col-header interpersonal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          INTERPERSONAL GOALS
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon inter">1</span>Lead First Strategic Client Conversation</h4>
+          <p>Co-lead or lead a strategic technology roadmap conversation with at least one key client—demonstrating the ability to articulate where their technology is today and where it needs to be tomorrow.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon inter">2</span>Establish Cross-Functional Sprint Cadence</h4>
+          <p>Create a recurring touchpoint with engineering, design, and InfoSec for sprint planning, demos, and retrospectives—ensuring the product voice is embedded in every development cycle.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon inter">3</span>Build Vendor &amp; Partner Relationships</h4>
+          <p>Initiate relationships with key cloud provider partner managers (AWS, Azure, GCP) and external vendor contacts to stay ahead of platform changes, negotiate better terms, and unlock co-marketing opportunities.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-bar reveal">
+      <div class="kpi-item">
+        <div class="kpi-value">1</div>
+        <div class="kpi-label">product roadmap draft delivered</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">1</div>
+        <div class="kpi-label">migration assessment framework live</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">3+</div>
+        <div class="kpi-label">client-facing strategic conversations</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">$</div>
+        <div class="kpi-label">pricing/forecasting model built</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ PHASE 3 ══════════ -->
+<section class="timeline-section phase-3">
+  <div class="container">
+    <div class="phase-header reveal">
+      <div class="phase-number">03</div>
+      <div class="phase-title-group">
+        <div class="phase-period">Days 61–90</div>
+        <h3 class="phase-title">Execute, Scale &amp; Demonstrate Impact</h3>
+        <p class="phase-subtitle">Shift into full execution. Deliver measurable results, deepen client trust, and establish the long-term product engine.</p>
+      </div>
+    </div>
+
+    <div class="phase-theme reveal">
+      <strong>The Strategic Story:</strong> By day 61, the Product Manager / Solutions Architect is no longer "the new hire"—they're the recognized voice of the product within SwitchThink. Phase 3 is about proving the model works: shipping roadmap items that clients have been waiting for, presenting measurable adoption improvements to leadership, guiding active cloud migrations with confidence, and setting the strategic trajectory for the next two quarters. The 90-day mark should feel like the beginning of a flywheel—not the end of a plan.
+    </div>
+
+    <div class="goals-grid reveal">
+      <!-- Performance Goals -->
+      <div class="goal-column">
+        <div class="goal-col-header performance">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          PERFORMANCE GOALS
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon perf">1</span>Deliver Measurable Adoption Growth</h4>
+          <p>Demonstrate improvements in client onboarding velocity and hosted product adoption rates—with clear attribution to roadmap features, migration tooling, and product-led improvements launched during the first 90 days.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon perf">2</span>Execute First Client Cloud Migration Win</h4>
+          <p>Guide at least one client through a successful on-prem to cloud migration milestone—documenting lessons learned, client feedback, and a repeatable playbook for the next migration cohort.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon perf">3</span>Expand Product Roadmap to Next Horizon</h4>
+          <p>Present an updated, data-validated product roadmap to leadership—incorporating customer feedback, competitive intelligence, and technology trend analysis for the next 2–3 quarters of investment priorities.</p>
+        </div>
+      </div>
+
+      <!-- Learning Goals -->
+      <div class="goal-column">
+        <div class="goal-col-header learning">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          LEARNING GOALS
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon learn">1</span>Develop Next-Quarter Strategic Playbook</h4>
+          <p>Synthesize 90 days of market intelligence, competitive data, and field feedback into a documented strategic playbook for the next quarter's product and go-to-market growth plan.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon learn">2</span>Document Migration Best Practices</h4>
+          <p>Create reusable assets—cloud migration checklists, compliance verification templates, client communication guides, and tech stack assessment frameworks—that scale expertise across the organization.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon learn">3</span>Track AI &amp; Emerging Tech in Banking</h4>
+          <p>Monitor how AI, machine learning, and advanced analytics are reshaping digital banking infrastructure—identifying opportunities for SwitchThink to offer AI-ready cloud environments and next-generation managed services.</p>
+        </div>
+      </div>
+
+      <!-- Interpersonal Goals -->
+      <div class="goal-column">
+        <div class="goal-col-header interpersonal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          INTERPERSONAL GOALS
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon inter">1</span>Present 90-Day Results to Leadership</h4>
+          <p>Deliver a comprehensive review to SwitchThink leadership—showcasing product roadmap progress, client adoption metrics, migration wins, and the strategic vision for sustained growth.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon inter">2</span>Solidify "Trusted Advisor" Status with Clients</h4>
+          <p>Demonstrate value through proactive roadmap sharing, accurate technical guidance, and strategic insights that position SwitchThink as the partner clients trust to guide their most critical technology decisions.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon inter">3</span>Enable &amp; Elevate the Cross-Functional Team</h4>
+          <p>Transition from individual expertise to team capability—ensure sales can independently position cloud solutions, engineering has a clear product-driven backlog, and InfoSec has a compliance-ready framework for every migration.</p>
+        </div>
+        <div class="goal-card">
+          <h4><span class="goal-icon inter">4</span>Establish Industry Network &amp; Thought Leadership</h4>
+          <p>Begin building SwitchThink's presence at fintech and banking technology events—engaging with industry peers, potential clients, and cloud provider ecosystems to expand the company's strategic reach.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-bar reveal">
+      <div class="kpi-item">
+        <div class="kpi-value">↑</div>
+        <div class="kpi-label">measurable client adoption growth</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">1+</div>
+        <div class="kpi-label">cloud migration milestone delivered</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">1</div>
+        <div class="kpi-label">strategic playbook for Q2+ delivered</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">🎯</div>
+        <div class="kpi-label">product flywheel in motion</div>
+      </div>
+    </div>
+
+    <div class="progress-strip">
+      <div class="p1"></div>
+      <div class="p2"></div>
+      <div class="p3"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════ CTA ══════════ -->
+<section class="cta-section">
+  <div class="container cta-content">
+    <h2>This plan is a <em>starting point</em>.<br>The real value is in the execution.</h2>
+    <p>
+      A well-architected 90-day roadmap signals more than preparation—it demonstrates the product thinking, cloud migration expertise, and client-centric instincts that drive results in digital banking. I'd welcome the opportunity to discuss how this approach aligns with SwitchThink's vision for cloud-hosted product growth.
+    </p>
+    <div class="cta-buttons">
+      <button class="btn btn-primary" onclick="document.getElementById('contactModal').classList.add('active')">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Let's Discuss This Plan
+      </button>
+      <a href="https://mariapatriciapomar.github.io/Portfolio-Solution-Architect-System-Engineer/" target="_blank" rel="noopener" class="btn btn-outline">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+        View Career Portfolio
+      </a>
+      <a href="https://www.linkedin.com/in/patricia-pomar/" target="_blank" rel="noopener" class="btn btn-linkedin">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════ CONTACT MODAL ══════════ -->
+<div class="modal-overlay" id="contactModal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('contactModal').classList.remove('active')">&times;</button>
+    
+    <!-- FORM -->
+    <div id="contactForm">
+      <h3>Let's Connect</h3>
+      <p class="modal-sub">I'd love to discuss how this 90-day plan aligns with SwitchThink's goals. Send me a message and I'll respond promptly.</p>
+      <form action="https://formsubmit.co/mariapatriciapomar@gmail.com" method="POST" id="proposalForm">
+        <input type="hidden" name="_subject" value="SwitchThink 90-Day Plan — New Inquiry">
+        <input type="hidden" name="_next" value="#">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <div class="form-group">
+          <label for="name">Your Name</label>
+          <input type="text" id="name" name="name" placeholder="First and last name" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" placeholder="you@company.com" required>
+        </div>
+        <div class="form-group">
+          <label for="company">Company / Organization</label>
+          <input type="text" id="company" name="company" placeholder="e.g. SwitchThink">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Share what you'd like to discuss..." required></textarea>
+        </div>
+        <button type="submit" class="form-submit">Send Message</button>
+      </form>
+    </div>
+
+    <!-- SUCCESS STATE -->
+    <div class="form-success" id="formSuccess">
+      <div class="check-circle">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <h4>Message Sent!</h4>
+      <p>Thank you for your interest. I'll respond to your message within 24 hours.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ FOOTER ══════════ -->
+<footer class="footer">
+  <div class="container">
+    Strategic Proposal · Product Manager / Solutions Architect · SwitchThink &nbsp;·&nbsp; Prepared with intention
+  </div>
+</footer>
+
+<!-- ══════════ SCROLL REVEAL + FORM HANDLING ══════════ -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  // Close modal on overlay click
+  const modal = document.getElementById('contactModal');
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) modal.classList.remove('active');
+  });
+
+  // Close modal on Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') modal.classList.remove('active');
+  });
+
+  // Form submission via FormSubmit.co (AJAX)
+  const form = document.getElementById('proposalForm');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const submitBtn = form.querySelector('.form-submit');
+    submitBtn.textContent = 'Sending...';
+    submitBtn.disabled = true;
+
+    try {
+      const formData = new FormData(form);
+      const response = await fetch('https://formsubmit.co/ajax/mariapatriciapomar@gmail.com', {
+        method: 'POST',
+        body: formData,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      const data = await response.json();
+      if (data.success === 'true' || data.success === true || response.ok) {
+        document.getElementById('contactForm').style.display = 'none';
+        document.getElementById('formSuccess').classList.add('active');
+        form.reset();
+      } else {
+        submitBtn.textContent = 'Error — Try Again';
+        submitBtn.disabled = false;
+      }
+    } catch (err) {
+      submitBtn.textContent = 'Error — Try Again';
+      submitBtn.disabled = false;
+    }
+  });
+});
+</script>
+
+</body>
+</html>
